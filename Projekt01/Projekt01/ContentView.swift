@@ -6,18 +6,37 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct ContentView: View {
+    @AppStorage("loginState") private var loginState: Bool = false
+    @State private var isActive: Bool = false
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        NavigationStack {
+            SplashView()
+                .onAppear {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+                        isActive = true
+                    }
+                }
+                .navigationDestination(isPresented: $isActive) {
+                    if loginState {
+                        HomeView()
+                    } else {
+                        LoginView()
+                    }
+                }
         }
-        .padding()
+        .modelContainer(for: [
+            User.self,
+            Item.self,
+            Storage.self
+        ]
+        )
+        
     }
 }
+    
 
 #Preview {
     ContentView()
