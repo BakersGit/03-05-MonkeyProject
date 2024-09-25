@@ -5,7 +5,6 @@
 //  Created by Markus Wirtz on 23.09.24.
 //
 
-
 import Foundation
 import SwiftData
 
@@ -14,6 +13,10 @@ class Storage: Identifiable{
     var id: UUID = UUID()
     var name: String
     var image: String
+    
+    @Relationship(inverse: \Item.storage)
+    var items: [Item] = []
+
     
     init(name: String, image: String) {
         self.name = name

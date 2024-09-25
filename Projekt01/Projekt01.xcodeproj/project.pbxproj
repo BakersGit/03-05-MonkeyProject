@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		5D1533D12CA4A7A700955E8B /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D1533D02CA4A7A700955E8B /* SettingsView.swift */; };
 		5D672AF92CA2D2CD00D5D82E /* RegisterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D672AF82CA2D2CD00D5D82E /* RegisterView.swift */; };
 		5D672AFB2CA2D2D500D5D82E /* SplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D672AFA2CA2D2D500D5D82E /* SplashView.swift */; };
 		5D672AFD2CA2D2DA00D5D82E /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D672AFC2CA2D2DA00D5D82E /* LoginView.swift */; };
@@ -17,6 +18,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		5D1533D02CA4A7A700955E8B /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		5D672AF82CA2D2CD00D5D82E /* RegisterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegisterView.swift; sourceTree = "<group>"; };
 		5D672AFA2CA2D2D500D5D82E /* SplashView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashView.swift; sourceTree = "<group>"; };
 		5D672AFC2CA2D2DA00D5D82E /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
@@ -67,6 +69,7 @@
 				5D672AED2CA2D2BA00D5D82E /* ItemView */,
 				5D672AE62CA2D2B500D5D82E /* HomeView */,
 				960D84C02C9DABC800FB82F1 /* Projekt01App.swift */,
+				5D1533D02CA4A7A700955E8B /* SettingsView.swift */,
 				960D84C22C9DABC800FB82F1 /* ContentView.swift */,
 				5D672AFA2CA2D2D500D5D82E /* SplashView.swift */,
 				5D672AFC2CA2D2DA00D5D82E /* LoginView.swift */,
@@ -161,6 +164,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				960D84C32C9DABC800FB82F1 /* ContentView.swift in Sources */,
+				5D1533D12CA4A7A700955E8B /* SettingsView.swift in Sources */,
 				5D672AFD2CA2D2DA00D5D82E /* LoginView.swift in Sources */,
 				5D672AFB2CA2D2D500D5D82E /* SplashView.swift in Sources */,
 				5D672AF92CA2D2CD00D5D82E /* RegisterView.swift in Sources */,
