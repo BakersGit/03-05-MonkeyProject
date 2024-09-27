@@ -1,16 +1,11 @@
-//
-//  HomeView.swift
-//  MonkeyBox
-//
-//  Created by Markus Wirtz on 23.09.24.
-//
+
 
 import SwiftUI
 import SwiftData
 
 struct HomeView: View {
     @Environment(\.modelContext) private var context
-    @Query var storages: [Storage]
+    @Query(sort: \Storage.name) var storages: [Storage]
     
     //    @AppStorage("loginState") private var loginState: Bool = false
     
@@ -41,7 +36,7 @@ struct HomeView: View {
         NavigationStack {
             ScrollView {
                 HStack {
-                    Text("MonkeyBox").font(.system(size: 40)).bold()
+                    Text("KongTainer").font(.system(size: 40)).bold()
                         .padding(10)
                     
                     Spacer()
@@ -194,7 +189,7 @@ struct HomeView: View {
                     }
                 }
             }
-            .background(LinearGradient(gradient: Gradient(colors: [Color.gray.opacity(0.2), Color.black.opacity(0.3)]),startPoint: .top, endPoint: .bottom))
+//            .background(LinearGradient(gradient: Gradient(colors: [Color.gray.opacity(0.2), Color.black.opacity(0.3)]),startPoint: .top, endPoint: .bottom))
             
             .navigationDestination(item: $selectedStorage){
                 HomeItemView(storage: $0)

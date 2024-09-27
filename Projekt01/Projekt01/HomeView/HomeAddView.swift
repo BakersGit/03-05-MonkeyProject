@@ -1,9 +1,4 @@
-//
-//  HomeAddView.swift
-//  MonkeyBox
-//
-//  Created by Markus Wirtz on 23.09.24.
-//
+
 
 import SwiftUI
 import SwiftData
@@ -77,3 +72,4 @@ struct HomeAddView: View {
     return HomeAddView()
         .modelContainer(container)
 }
+

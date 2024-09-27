@@ -1,9 +1,3 @@
-//
-//  ItemModel.swift
-//  MonkeyBox
-//
-//  Created by Markus Wirtz on 23.09.24.
-//
 
 import Foundation
 import SwiftData

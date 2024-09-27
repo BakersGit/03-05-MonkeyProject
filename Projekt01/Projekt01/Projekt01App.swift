@@ -1,9 +1,4 @@
-//
-//  Projekt01App.swift
-//  Projekt01
-//
-//  Created by Florian Rhein on 20.09.24.
-//
+
 
 import SwiftUI
 import SwiftData

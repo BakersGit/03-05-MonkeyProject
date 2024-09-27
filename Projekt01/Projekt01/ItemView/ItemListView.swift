@@ -1,9 +1,3 @@
-//
-//  ItemListView.swift
-//  MonkeyBox
-//
-//  Created by Markus Wirtz on 23.09.24.
-//
 
 import SwiftData
 import SwiftUI
@@ -15,7 +9,7 @@ struct ItemListView: View {
     
     @State private var selectedItem: Item?
     
-    @Query var items: [Item] = []
+    @Query(sort: \Item.name) var items: [Item] = []
     
     @State private var showItemEditSheet = false
     @State private var showItemDetailSheet = false

@@ -1,10 +1,3 @@
-//
-//  ItemDetailView.swift
-//  MonkeyBox
-//
-//  Created by Markus Wirtz on 23.09.24.
-//
-
 
 import SwiftUI
 import SwiftData
@@ -41,6 +34,9 @@ struct ItemDetailView: View {
                     .frame(height: 60)
             }
             Text("Description: \(selectedItem!.descriptions ?? "")")
+                .font(.subheadline)
+                .multilineTextAlignment(.leading)
+            Text("Storage: \(selectedItem!.storage?.name ?? "")")
                 .font(.subheadline)
                 .multilineTextAlignment(.leading)
             Text("Item Added: \(selectedItem!.date.formatted(date: .abbreviated, time: .omitted))")

@@ -1,9 +1,4 @@
-//
-//  SettingsView.swift
-//  MonkeyBox
-//
-//  Created by Markus Wirtz on 25.09.24.
-//
+
 import SwiftUI
 import SwiftData
 
