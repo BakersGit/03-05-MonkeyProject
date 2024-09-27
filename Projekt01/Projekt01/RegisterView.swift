@@ -4,7 +4,6 @@
 //
 //  Created by Markus Wirtz on 23.09.24.
 //
-
 import SwiftUI
 import SwiftData
 
@@ -13,7 +12,7 @@ struct RegisterView: View {
     @Environment(\.modelContext) private var context
     
     @AppStorage("loginState") private var loginState: Bool = false
-    @State private var loginActiv: Bool = false
+//    @State private var loginActiv: Bool = false
 
     @State private var inputUsername: String = ""
     @State private var inputPassword: String = ""
@@ -60,7 +59,6 @@ struct RegisterView: View {
                     inputPasswordConfirm = ""
                     loginState = true
                 }
-                
             }.frame(width: 120, height: 40)
                 .background(.blue)
                 .foregroundStyle(.white)
@@ -72,14 +70,12 @@ struct RegisterView: View {
                 }
             
         }
-        .navigationDestination(isPresented: $loginState) {
-            HomeView()
-        }
-        
-        .navigationBarBackButtonHidden()
     }
 }
 
 #Preview {
-    RegisterView()
+    let configuration = ModelConfiguration(isStoredInMemoryOnly: true)
+    let container = try! ModelContainer(for: Storage.self, Item.self, User.self, configurations: configuration)
+    return RegisterView()
+        .modelContainer(container)
 }

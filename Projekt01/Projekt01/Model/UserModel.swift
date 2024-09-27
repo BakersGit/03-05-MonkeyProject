@@ -5,6 +5,7 @@
 //  Created by Markus Wirtz on 23.09.24.
 //
 
+
 import Foundation
 import SwiftData
 
@@ -21,3 +22,15 @@ class User: Identifiable{
         self.profileImage = profileImage
     }
 }
+
+let userProfileImages = [
+    "Kongtainer",
+    "Datei_23",
+    "Datei_45",
+    "Datei_12",
+    "Datei_3",
+    "Datei_42",
+    "Datei_62",
+    "Datei_72",
+    "Datei_56",
+]

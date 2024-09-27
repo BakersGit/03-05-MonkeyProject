@@ -5,13 +5,13 @@
 //  Created by Markus Wirtz on 23.09.24.
 //
 
-
 import SwiftUI
 import SwiftData
 
 struct HomeAddView: View {
     
     @Environment(\.modelContext) private var context
+    @Environment(\.dismiss) var dismiss
     
     @State private var storageName = ""
     @State private var selectedImage = ""
@@ -25,6 +25,7 @@ struct HomeAddView: View {
                 if selectedImage != "" && storageName != "" {
                     let newStorageRoom = Storage(name: storageName, image: selectedImage)
                     context.insert(newStorageRoom)
+                    dismiss()
                 }
             }
             
@@ -71,5 +72,8 @@ struct HomeAddView: View {
 
 
 #Preview {
-    HomeAddView()
+    let configuration = ModelConfiguration(isStoredInMemoryOnly: true)
+    let container = try! ModelContainer(for: Storage.self, Item.self, User.self, configurations: configuration)
+    return HomeAddView()
+        .modelContainer(container)
 }

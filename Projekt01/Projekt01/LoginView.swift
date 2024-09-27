@@ -5,6 +5,7 @@
 //  Created by Markus Wirtz on 23.09.24.
 //
 
+
 import SwiftUI
 import SwiftData
 
@@ -14,7 +15,7 @@ struct LoginView: View {
     
     @AppStorage("loginState") private var loginState: Bool = false
     
-    @State private var registerActiv: Bool = false
+//    @State private var registerActiv: Bool = false
     @State private var showAlert = false
     
     @State private var inputUsername: String = ""
@@ -41,8 +42,6 @@ struct LoginView: View {
             
             Button("Anmelden") {
                 loginCheck()
-               
-                
             }
             .frame(width: 130, height: 50)
             .background(.blue)
@@ -54,23 +53,22 @@ struct LoginView: View {
                 }
                 
             }
-            Button("Registrieren") {
-                registerActiv = true
-                
-            }.frame(width: 120, height: 30)
-                .background(.blue)
-                .foregroundStyle(.white)
-                .clipShape(RoundedRectangle(cornerRadius: 10))
-            
-            .navigationDestination(isPresented: $loginState) {
-                HomeView()
-            }
-            .navigationDestination(isPresented: $registerActiv) {
-                RegisterView()
-            }
-            
-            .navigationBarBackButtonHidden()
+
+            NavigationLink(destination: RegisterView(), label: {
+                Text("Registrieren")
+            })
+
+//            NavigationLink("Registrieren") {
+//                registerActiv = true
+//
+//            }.frame(width: 120, height: 30)
+//                .background(.blue)
+//                .foregroundStyle(.white)
+//                .clipShape(RoundedRectangle(cornerRadius: 10))
         }
+//        .navigationDestination(isPresented: $registerActiv) {
+//            RegisterView()
+//        }
     }
     func loginCheck() {
         
@@ -87,5 +85,8 @@ struct LoginView: View {
 
 
 #Preview {
-    LoginView()
+    let configuration = ModelConfiguration(isStoredInMemoryOnly: true)
+    let container = try! ModelContainer(for: Storage.self, Item.self, User.self, configurations: configuration)
+    return LoginView()
+        .modelContainer(container)
 }
